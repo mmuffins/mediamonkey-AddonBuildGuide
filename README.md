@@ -18,10 +18,12 @@ Update the value of the EXTENSIONS_FILE_NAME in the env section in the beginning
 
 That's it, we're done. Hit the _Start commit_ button in the top right corner of the window and commit the file either directly to master or into a new branch to merge it from there.
 
-Once the file is merged into master, reopen the Actions tab. You will see a (still empty) list of workflow runs. A few seconds later, the first pipeline run will show up. If you click the run, a page with some general information and list of published artifacts will open.
+Once the file is merged into master, reopen the Actions tab. You will see a (still empty) list of workflow runs. A few seconds later, the first pipeline run will show up. If you click the run, a page with some general information and list of published artifacts will open:
+
 <img src=images/build_list.png width=600 />
 
-By clicking the build job you can also see the full build log or see live progress of the build if it's still running.
+By clicking the build job you can also see the full build log or see live progress of the build if it's still running:
+
 <img src=images/build_details.png width=600 />
 
 After the build is finished, open the releases section of the repository. It will contain a new draft release with the finished mmip for your addon. 
