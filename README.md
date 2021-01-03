@@ -12,7 +12,7 @@ In the guide below we'll set up an automated workflow with github actions that t
 - A valid [info.json](https://www.mediamonkey.com/wiki/Getting_Started_(Addons)) file
 
 ### Creating the pipeline
-To set up your pipeline, go to your repository and open the Actions tab. You will be presented with a list of premade workflows, ignore them an click on _set up a workflow yourself_ at the top of the list. The workflow editor will open, containing a generic template. Remove all of it and replace it with the contents of PipelineExample.yml of this repository.
+To set up your pipeline, go to your repository and open the Actions tab. You will be presented with a list of premade workflows, ignore them an click on _set up a workflow yourself_ at the top of the list. The workflow editor will open, containing a generic template. Remove all of it and replace it with the contents of [PipelineExample.yml](PipelineExample.yml) in this repository.
 
 Update the value of the EXTENSIONS_FILE_NAME in the env section in the beginning of the template from MyAddon to the name of your addon. Whatever you set here will later be used as file name for the generated .mmip file. If the files for your addon are not in the directory root but in a subdirectory make sure to update all instances of _${{ github.workspace }}_ in the script accordingly:
 <img src=images/extensionfilename.png width=550 />
