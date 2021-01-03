@@ -6,11 +6,12 @@ Why should you, of all people, have to do that? Every keystroke that flows from 
 
 In the guide below we'll set up an automated workflow with github actions that takes all the files in your addon, creates an mmip file and attaches the file to a (draft) release in the repository whenever you merge something to master.
 
-## What you need to get started
+## Setting up the workflow
+### What you need to get started
 - A github repository containing your addon
 - A valid [info.json](https://www.mediamonkey.com/wiki/Getting_Started_(Addons)) file
 
-## Setting up the pipeline
+### Creating the pipeline
 To set up your pipeline, go to your repository and open the Actions tab. You will be presented with a list of premade workflows, ignore them an click on _set up a workflow yourself_ at the top of the list. The workflow editor will open, containing a generic template. Remove all of it and replace it with the contents of PipelineExample.yml of this repository.
 
 Update the value of the EXTENSIONS_FILE_NAME in the env section in the beginning of the template from MyAddon to the name of your addon. Whatever you set here will later be used as file name for the generated .mmip file. If the files for your addon are not in the directory root but in a subdirectory make sure to update all instances of _${{ github.workspace }}_ in the script accordingly:
@@ -30,18 +31,19 @@ After the build is finished, open the releases section of the repository. It wil
 
 Congratulations, you just configured github to automatically build addon!
 
-## What does this pipeline actually do?
+## Other Questions
+### What does this pipeline actually do?
 There are detailled explanations for each step in PipelineExample.yml, but the tl;dr is that the pipeline spins up a new github-hosted agent, clones your repository, does some file cleanup and parsing magic, and finally zips all contents of the repository into an mmip file which is then uploaded to a new draft release in the repository. Depending on how big your addon is, the workflow should take around 30 - 60 seconds to finish. Also see [here](https://github.com/features/actions) for an introduction to github actions.
 
-## Are there any examples?
+### Are there any examples?
 Checkout the repositories for [CodeMonkey](https://github.com/mmuffins/mediamonkey-codemonkey) and [Addon Menu](https://github.com/mmuffins/mediamonkey-addonmenu) which are using the workflow.
 
-## Why should I bother? Doing all of this myself literally just takes five or so clicks
+### Why should I bother? Doing all of this myself literally just takes five or so clicks
 Yes, and now you can automate them. You are welcome.
 
-## How does versioning work?
+### How does versioning work?
 During the build, the pipeline will automatically read the version property from the included info.json file. The major and minor version are left as-is, while the patch version is updated to match the build number of the last pipeline run, e.g. if the version property in your info.json is set to '2.1.0' the first build will generate an mmip with version number 2.1.1, the second build will have version number 2.1.2 and so on.
 Github automatically tracks these build numbers in the background, so you can be sure that the each created mmip will always have a higher version number than all previous ones, therefore preventing collisions with already released versions.
 
-## Are there any costs involved?
+### Are there any costs involved?
 With a free github account you get a monthly allocation of free computing minutes. Unless you have several hundred commits a day, each day a month, you will not hit that limit. And if you still do somehow, worst case scenario is that you won't be able to run pipelines until the following month. See [here](https://docs.github.com/en/free-pro-team@latest/github/setting-up-and-managing-billing-and-payments-on-github/about-billing-for-github-actions) fore more details about the monthly limits and usage calculation.
