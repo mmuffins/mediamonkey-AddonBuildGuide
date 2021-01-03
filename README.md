@@ -15,9 +15,15 @@ To set up your pipeline, go to your repository and open the Actions tab. You wil
 
 Update the value of the EXTENSIONS_FILE_NAME in the env section in the beginning of the template from MyAddon to the name of your addon. Whatever you set here will later be used as file name for the generated .mmip file. If the files for your addon are not in the directory root but in a subdirectory make sure to update all instances of _${{ github.workspace }}_ in the script accordingly.
 
-That's it, we're done. Hit the Start commit button in the top right corner of the window and commit the file either directly to master or into a new branch to merge it from there.
+That's it, we're done. Hit the _Start commit_ button in the top right corner of the window and commit the file either directly to master or into a new branch to merge it from there.
 
-Once the file is merged into master, reopen the Actions tab. You will see a (still empty) list of workflow runs. A few seconds later, the first pipeline run will show up. If you click the run, a page with some general information and list of published artifacts will open. By clicking the build job you can also see the full build log or see live progress of the build if it's still running. After the build is finished, open the releases section of the repository. It will contain a new draft release with the finished mmip for your addon. 
+Once the file is merged into master, reopen the Actions tab. You will see a (still empty) list of workflow runs. A few seconds later, the first pipeline run will show up. If you click the run, a page with some general information and list of published artifacts will open.
+
+
+By clicking the build job you can also see the full build log or see live progress of the build if it's still running.
+
+
+After the build is finished, open the releases section of the repository. It will contain a new draft release with the finished mmip for your addon. 
 
 Congratulations, you just configured github to automatically build addon!
 
