@@ -13,15 +13,16 @@ In the guide below we'll set up an automated workflow with github actions that t
 ## Setting up the pipeline
 To set up your pipeline, go to your repository and open the Actions tab. You will be presented with a list of premade workflows, ignore them an click on _set up a workflow yourself_ at the top of the list. The workflow editor will open, containing a generic template. Remove all of it and replace it with the contents of PipelineExample.yml of this repository.
 
-Update the value of the EXTENSIONS_FILE_NAME in the env section in the beginning of the template from MyAddon to the name of your addon. Whatever you set here will later be used as file name for the generated .mmip file. If the files for your addon are not in the directory root but in a subdirectory make sure to update all instances of _${{ github.workspace }}_ in the script accordingly.
+Update the value of the EXTENSIONS_FILE_NAME in the env section in the beginning of the template from MyAddon to the name of your addon. Whatever you set here will later be used as file name for the generated .mmip file. If the files for your addon are not in the directory root but in a subdirectory make sure to update all instances of _${{ github.workspace }}_ in the script accordingly:
+<img src=images/extensionfilename.png width=550 />
 
 That's it, we're done. Hit the _Start commit_ button in the top right corner of the window and commit the file either directly to master or into a new branch to merge it from there.
 
 Once the file is merged into master, reopen the Actions tab. You will see a (still empty) list of workflow runs. A few seconds later, the first pipeline run will show up. If you click the run, a page with some general information and list of published artifacts will open.
-
+<img src=images/build_list.png width=600 />
 
 By clicking the build job you can also see the full build log or see live progress of the build if it's still running.
-
+<img src=images/build_details.png width=600 />
 
 After the build is finished, open the releases section of the repository. It will contain a new draft release with the finished mmip for your addon. 
 
