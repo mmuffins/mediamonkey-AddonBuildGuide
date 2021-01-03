@@ -24,6 +24,9 @@ Congratulations, you just configured github to automatically build addon!
 ## What does this pipeline actually do?
 There are detailled explanations for each step in PipelineExample.yml, but the tl;dr is that the pipeline spins up a new github-hosted agent, clones your repository, does some file cleanup and parsing magic, and finally zips all contents of the repository into an mmip file which is then uploaded to a new draft release in the repository. Depending on how big your addon is, the workflow should take around 30 - 60 seconds to finish. Also see [here](https://github.com/features/actions) for an introduction to github actions.
 
+## Are there any examples?
+Checkout the repositories for [CodeMonkey](https://github.com/mmuffins/mediamonkey-codemonkey) and [Addon Menu](https://github.com/mmuffins/mediamonkey-addonmenu) which are using the workflow.
+
 ## Why should I bother? Doing all of this myself literally just takes five or so clicks
 Yes, and now you can automate them. You are welcome.
 
