@@ -2,8 +2,6 @@
 So, you just finished building your history-changing addon for MediaMonkey and are ready to share it with the world. The only thing left to do is to zip it and... _HOLD ON_!
 Why should you, of all people, have to do that? Every keystroke that flows from your porcelain-like fingertips is a gift to the world, there is no reason to waste this endless potential on laborious and time-intensive tasks like zipping a bunch of files when you can instead command the __POWER OF THE INTERNET__ to do it for you!
 
-
-
 (But honestly, woudn't it be cool if github could automatically create a new release containing a finished mmip everytime you check in new code?)
 
 In the guide below we'll set up an automated workflow with github actions that takes all the files in your addon, creates an mmip, and attaches it to a (draft) release in the repository whenever you merge something to master.
